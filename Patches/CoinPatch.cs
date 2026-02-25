@@ -21,6 +21,7 @@ public static class CoinPatch
     {
         var bouncy = __instance.GetOrAddComponent<Bouncy>();
         bouncy.audioObjectPrefab = __instance.coinHitSound;
+        bouncy.flashPrefab = __instance.flash;
         
         bouncy.OnBounce += (bounceCount) =>
         {

@@ -9,6 +9,7 @@ namespace CoinJumper.Scripts
         private const float MaxSpeed = 800f;
         public GameObject audioObjectPrefab;
         private readonly LayerMask _collisionMask = -1;
+        public GameObject flashPrefab;
 
         private int _bounceCount = 0;
 
@@ -63,6 +64,11 @@ namespace CoinJumper.Scripts
                 if (audioObjectPrefab && Plugin.SoundOnValue)
                 {
                     Instantiate(audioObjectPrefab, t.point, Quaternion.LookRotation(normal));
+                }
+                
+                if (flashPrefab && Plugin.FlashOnValue)
+                {
+                    Instantiate(flashPrefab, t.point, Quaternion.identity);
                 }
 
                 float remainingDistance = distanceThisFrame - t.distance;
