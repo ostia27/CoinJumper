@@ -12,7 +12,11 @@ public static class CoinPatch
     public static void patch_GetDeleted(Coin __instance)
     {
         var bouncy = __instance.GetComponent<Bouncy>();
-        if (bouncy) { Object.Destroy(bouncy); }
+        if (bouncy)
+        {
+            bouncy.enabled = false;
+            Object.Destroy(bouncy);
+        }
     }
     
     [HarmonyPostfix]
@@ -23,7 +27,7 @@ public static class CoinPatch
         bouncy.audioObjectPrefab = __instance.coinHitSound;
         bouncy.flashPrefab = __instance.flash;
         
-        bouncy.OnBounce += (bounceCount) =>
+        bouncy.OnBounce = (bounceCount) =>
         {
             if (Plugin.MaxBouncesValue > 0 && bounceCount > Plugin.MaxBouncesValue)
             {
